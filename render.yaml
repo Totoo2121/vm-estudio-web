@@ -1,0 +1,26 @@
+# Configuración de Render (Blueprint) para la web de VM Estudio.
+# Sitio estático: no hay que compilar nada, se publica la carpeta tal cual.
+services:
+  - type: web
+    name: vm-estudio
+    runtime: static
+    buildCommand: echo "Sitio estático, sin compilación"
+    staticPublishPath: ./
+    headers:
+      # Fuentes y librerías no cambian seguido: el navegador las guarda una semana.
+      - path: /assets/fonts/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /js/vendor/*
+        name: Cache-Control
+        value: public, max-age=604800
+      # Seguridad básica
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin

@@ -1,0 +1,1045 @@
+/* ==========================================================================
+   VM Estudio · estilos base + intro
+   ========================================================================== */
+
+/* Tipografías alojadas en el proyecto (licencias en assets/fonts/)
+   - Archivo (variable): texto, botones, tarjetas y banda de palabras.
+   - Instrument Serif: títulos grandes (inicio, secciones, frase del estudio, contacto). */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-variable.woff") format("woff");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta (tomada del Instagram y del logo) */
+  --crema: #f3ece0;
+  --negro: #000;
+  --terracota: #9b412e;
+  --grafito: #2a2622;   /* texto de lectura */
+  --piedra: #625b53;    /* texto secundario */
+
+  /* Tipografía */
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  /* Curvas (Emil Kowalski): nunca ease-in en UI */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Márgenes de página */
+  --gutter: clamp(20px, 5vw, 80px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--grafito);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--terracota);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4em;
+  border: 1.5px solid var(--negro);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--solid { background: var(--negro); color: var(--crema); }
+.btn--ghost { background: transparent; color: var(--negro); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--solid:hover { background: var(--terracota); border-color: var(--terracota); }
+  .btn--ghost:hover { border-color: var(--terracota); color: var(--terracota); }
+}
+
+/* --------------------------------------------------------------------------
+   Intro · estado final (sin JS / reducir movimiento)
+   -------------------------------------------------------------------------- */
+
+.intro { position: relative; }
+
+.intro__stage {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  column-gap: clamp(32px, 6vw, 112px);
+  padding: var(--gutter);
+  padding-top: max(var(--gutter), 96px);       /* lugar para el encabezado */
+  padding-bottom: calc(var(--gutter) + 56px); /* lugar para la línea base */
+}
+
+.intro__slot {
+  justify-self: center;
+  width: min(100%, 38vw, 62vh);
+  aspect-ratio: 567 / 450;
+}
+
+.intro__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.intro__logo-mark { fill: var(--negro); }
+.intro__logo-bar  { fill: var(--terracota); }
+
+.intro__copy { max-width: 36rem; }
+
+.intro__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--negro);
+  text-wrap: balance;
+}
+
+.intro__lead {
+  margin-top: 1.5rem;
+  max-width: 38ch;
+  font-size: 1.125rem;
+  color: var(--piedra);
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2.25rem;
+}
+
+/* Línea terracota de base, como en los posteos */
+.intro__base {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(20px, 4vh, 40px);
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.intro__place {
+  font-size: 0.9rem;
+  color: var(--piedra);
+  font-variation-settings: "wdth" 112;
+}
+
+.intro__line {
+  width: 100%;
+  height: 2px;
+  background: var(--terracota);
+  transform-origin: left center;
+}
+
+.intro__hint { display: none; }
+
+/* --------------------------------------------------------------------------
+   Intro · modo animado (lo activa intro.js)
+   -------------------------------------------------------------------------- */
+
+.intro.is-animated .intro__stage {
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.intro.is-animated .intro__hint {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 7vh, 64px);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--piedra);
+}
+
+/* --------------------------------------------------------------------------
+   Intro · corte diagonal
+   Dos mitades idénticas tapan el estado final. Cada una tiene un clip-path
+   fijo de un lado de la diagonal; lo único que se anima es su translate3d.
+   El logo se dibuja a su tamaño MÁS GRANDE y se anima con scale() hacia
+   abajo: el navegador nunca agranda un dibujo chico y el SVG queda nítido.
+   -------------------------------------------------------------------------- */
+
+.intro__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none; /* decorativa: nunca bloquea clics ni el foco */
+}
+
+.intro__half {
+  position: absolute;
+  inset: 0;
+  background: var(--crema);
+}
+
+.intro__cover-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 96vh);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+}
+
+.intro__cut {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  background: var(--terracota);
+}
+
+/* --------------------------------------------------------------------------
+   Celular
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .intro__stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    row-gap: 40px;
+  }
+
+  .intro__slot {
+    justify-self: start;
+    width: min(46vw, 220px);
+  }
+
+  .intro__lead { font-size: 1.0625rem; }
+
+  .intro__actions .btn { flex: 1 1 auto; }
+}
+
+
+/* ==========================================================================
+   Utilidades
+   ========================================================================== */
+
+:root {
+  --hairline: rgba(0, 0, 0, 0.14); /* estructura; la terracota queda para momentos puntuales */
+  --arena: #e9e0d1;                /* fondo de tarjetas */
+}
+
+html { scroll-padding-top: 80px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+.container {
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--negro);
+  color: var(--crema);
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 200ms var(--ease-out);
+}
+
+.skip-link:focus-visible { transform: translateY(0); }
+
+/* ==========================================================================
+   Encabezado
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  background: var(--crema);
+  transition: transform 300ms var(--ease-out), opacity 250ms ease;
+}
+
+/* Durante el intro animado el encabezado espera fuera de la pantalla.
+   Si alguien llega con Tab, aparece igual (:focus-within). */
+.site-header.is-hidden:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 68px;
+  padding: 0 var(--gutter);
+}
+
+.site-header__brand {
+  display: block;
+  line-height: 0;
+  transition: transform 160ms var(--ease-out);
+}
+
+.site-header__brand:active { transform: scale(0.97); }
+.site-header__brand img { width: 44px; height: auto; }
+
+.site-nav__list {
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--grafito);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 200ms ease;
+}
+
+/* Subrayado terracota que crece desde la izquierda al pasar el mouse. */
+.site-nav a { position: relative; }
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background: var(--terracota);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover { color: var(--terracota); }
+  .site-nav a:hover::after { transform: scaleX(1); }
+}
+
+.site-nav a:focus-visible::after { transform: scaleX(1); }
+
+.site-header__toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--negro);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Secciones
+   ========================================================================== */
+
+.section {
+  padding: clamp(64px, 10vh, 112px) var(--gutter);
+  border-top: 1px solid var(--hairline);
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: clamp(28px, 5vh, 48px);
+}
+
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--negro);
+}
+
+.section__intro {
+  margin-top: 0.6rem;
+  max-width: 46ch;
+  color: var(--piedra);
+}
+
+/* ---- El estudio ---- */
+
+.studio__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 32px clamp(40px, 6vw, 112px);
+  align-items: end;
+}
+
+.studio__statement {
+  margin-top: 1.25rem;
+  max-width: 32ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+.studio__aside {
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.studio__initials {
+  color: var(--piedra);
+}
+
+.people {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person__name {
+  display: block;
+  font-weight: 500;
+  color: var(--negro);
+}
+
+.person__role {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--piedra);
+}
+
+/* ---- Tarjetas (base común) ---- */
+
+.card-grid {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.card {
+  background: var(--arena);
+  border-radius: 4px;
+}
+
+.card__title {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  font-weight: 450;
+  font-variation-settings: "wdth" 106;
+  line-height: 1.2;
+  color: var(--negro);
+}
+
+.card__text {
+  margin-top: 0.6rem;
+  font-size: 0.975rem;
+  line-height: 1.55;
+}
+
+/* ---- Servicios ---- */
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2vw, 30px);
+}
+
+.service-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: clamp(28px, 4vh, 44px);
+  fill: none;
+  stroke: var(--terracota);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* ---- Proyectos ---- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--grafito);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.filter:active { transform: scale(0.97); }
+
+.filter[aria-pressed="true"] {
+  background: var(--negro);
+  border-color: var(--negro);
+  color: var(--crema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter[aria-pressed="false"]:hover { border-color: var(--negro); }
+}
+
+.project-card {
+  overflow: hidden;
+}
+
+.project-card[hidden] { display: none; }
+
+/* Al filtrar, las tarjetas que vuelven aparecen con un fundido corto. */
+.project-card.is-in { animation: card-in 220ms var(--ease-out); }
+
+@keyframes card-in {
+  from { opacity: 0; }
+}
+
+.project-card__media {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  padding: 9%;
+  background: #e2d7c5;
+}
+
+.project-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drawing {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.drawing__wall,
+.drawing__thin {
+  fill: none;
+  stroke: var(--terracota);
+  vector-effect: non-scaling-stroke;
+}
+
+.drawing__wall { stroke-width: 2.25; }
+.drawing__thin { stroke-width: 1.2; opacity: 0.75; }
+
+.project-card__body {
+  padding: 18px 20px 22px;
+}
+
+.project-card__tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: var(--terracota);
+}
+
+.project-card__meta {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: var(--piedra);
+}
+
+/* ---- Cómo trabajamos (secuencia real: numerada) ---- */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px clamp(20px, 2.4vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step { position: relative; padding-top: 18px; }
+
+/* La raya de cada paso es un elemento propio: así puede dibujarse con scaleX. */
+.step__rule {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1.5px;
+  background: var(--negro);
+  transform-origin: left center;
+}
+
+.step__num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--piedra);
+}
+
+.step__name {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 450;
+  font-variation-settings: "wdth" 108;
+  color: var(--negro);
+}
+
+.step__text {
+  margin-top: 0.5rem;
+  max-width: 32ch;
+  font-size: 0.975rem;
+}
+
+/* ==========================================================================
+   Banda de texto (marquee) con grosor variable
+   ========================================================================== */
+
+.marquee {
+  position: relative;
+  padding: clamp(28px, 5vh, 52px) 0;
+  border-top: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.marquee__viewport { overflow: hidden; }
+
+.marquee__track {
+  --wght: 300; /* text.js lo lleva de 250 a 800 según el scroll */
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+
+.marquee.is-paused .marquee__track,
+.marquee.is-offscreen .marquee__track { animation-play-state: paused; }
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee__viewport:hover .marquee__track { animation-play-state: paused; }
+}
+
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__group li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(1.9rem, 4.8vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: var(--wght);
+  font-variation-settings: "wdth" 112;
+  color: var(--negro);
+}
+
+/* Separador: la barra terracota del logo */
+.marquee__group li::after {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.11em;
+  margin: 0 0.45em;
+  background: var(--terracota);
+}
+
+.marquee__toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 10px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--piedra);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .marquee__toggle { display: none; }
+}
+
+/* ==========================================================================
+   Contacto: la única sección invertida, como el logo blanco sobre negro
+   ========================================================================== */
+
+.contact {
+  padding: clamp(80px, 13vh, 144px) var(--gutter) clamp(56px, 9vh, 96px);
+  background: var(--negro);
+  color: var(--crema);
+}
+
+.contact :focus-visible { outline-color: var(--crema); }
+
+.contact__inner {
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.contact__line {
+  display: block;
+  height: 2px;
+  margin-bottom: clamp(40px, 7vh, 72px);
+  background: var(--terracota);
+}
+
+/* Momento puntual: la línea se dibuja una vez al llegar (lo activa site.js). */
+.contact__line.is-ready {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-in-out);
+}
+
+.contact__line.is-ready.is-drawn { clip-path: inset(0 0 0 0); }
+
+.contact__title {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+.contact__lead {
+  margin-top: 1.25rem;
+  max-width: 44ch;
+  font-size: 1.125rem;
+  color: #bdb6ad;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2.25rem;
+}
+
+.btn--light {
+  background: var(--crema);
+  border-color: var(--crema);
+  color: var(--negro);
+}
+
+.btn--outline-light {
+  background: transparent;
+  border-color: rgba(243, 236, 224, 0.45);
+  color: var(--crema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn--light:hover { background: var(--terracota); border-color: var(--terracota); color: var(--crema); }
+  .btn--outline-light:hover { border-color: var(--crema); }
+}
+
+.contact__details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: clamp(48px, 8vh, 88px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(243, 236, 224, 0.18);
+}
+
+.contact__details dt {
+  font-size: 0.8rem;
+  color: #8f877e;
+}
+
+.contact__details dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contact__details a {
+  color: var(--crema);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* ==========================================================================
+   Pie
+   ========================================================================== */
+
+.site-footer {
+  padding: 24px var(--gutter);
+  background: var(--negro);
+  color: #8f877e;
+  border-top: 1px solid rgba(243, 236, 224, 0.1);
+  font-size: 0.9rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.site-footer__logo {
+  width: 40px;
+  height: auto;
+  color: var(--crema);
+}
+
+.site-footer p:last-child { margin-left: auto; }
+
+.site-footer a { color: var(--crema); text-underline-offset: 3px; }
+
+.site-footer :focus-visible { outline-color: var(--crema); }
+
+/* ==========================================================================
+   WhatsApp flotante
+   ========================================================================== */
+
+.wa-float {
+  position: fixed;
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(16px, 2vw, 28px);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 2px;
+  background: var(--negro);
+  color: var(--crema);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    transform 250ms var(--ease-out),
+    opacity 200ms ease,
+    background-color 200ms ease;
+}
+
+.wa-float:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-float:hover { background: var(--terracota); }
+}
+
+/* Escondido durante el intro animado y cuando Contacto está en pantalla. */
+.wa-float.is-hidden:not(:focus-visible),
+.wa-float.is-away:not(:focus-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Reducir movimiento: sin desplazamientos, sólo fundidos
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .wa-float,
+  .skip-link,
+  .site-nav { transition-property: opacity; }
+
+  .site-header.is-hidden:not(:focus-within),
+  .wa-float.is-hidden:not(:focus-visible),
+  .wa-float.is-away:not(:focus-visible) { transform: none; }
+}
+
+/* ==========================================================================
+   Tablet
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .card-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
+   Celular
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .site-header__toggle { display: inline-flex; align-items: center; }
+
+  /* El menú se pliega sólo si hay JS para abrirlo. */
+  .js .site-nav {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    padding: 8px var(--gutter) 28px;
+    background: var(--crema);
+    border-bottom: 1px solid var(--hairline);
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      visibility 0s linear 200ms;
+  }
+
+  .js .site-header.is-open .site-nav {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out),
+      visibility 0s;
+  }
+
+  .site-nav__list { flex-direction: column; gap: 0; }
+
+  .site-nav a::after { display: none; }
+
+  .site-nav a {
+    display: block;
+    padding: 12px 0;
+    font-size: 1.25rem;
+    font-variation-settings: "wdth" 108;
+    color: var(--negro);
+  }
+
+  html:not(.js) .site-header { position: static; }
+  html:not(.js) .site-header__toggle { display: none; }
+  html:not(.js) .site-header__inner { height: auto; padding-block: 16px; flex-wrap: wrap; }
+  html:not(.js) .site-nav__list { flex-direction: row; flex-wrap: wrap; gap: 4px 20px; }
+  html:not(.js) .site-nav a { font-size: 1rem; padding: 4px 0; }
+
+  .studio__grid,
+  .contact__details { grid-template-columns: 1fr; }
+
+  /* Servicios: dos columnas compactas para no alargar el scroll */
+  .card-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .service-card { padding: 18px 16px 20px; }
+  .service-card__icon { width: 36px; height: 36px; margin-bottom: 18px; }
+  .service-card .card__title { font-size: 1.02rem; }
+  .service-card .card__text { font-size: 0.9rem; }
+
+  /* Proyectos: fila horizontal que se desliza (scroll nativo con snap) */
+  .project-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .project-grid::-webkit-scrollbar { display: none; }
+  .project-card { scroll-snap-align: start; }
+
+  .steps { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+
+  .contact__actions .btn { flex: 1 1 100%; }
+
+  .site-footer p:last-child { margin-left: 0; }
+}
+
+@media (max-width: 420px) {
+  .steps { grid-template-columns: 1fr; }
+}

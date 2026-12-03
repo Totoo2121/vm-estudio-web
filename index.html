@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VM Estudio | Arquitectura y diseño en Mendoza</title>
+  <meta name="description" content="VM Estudio: arquitectura, diseño de interiores, documentación técnica y renders en Mendoza, Argentina.">
+  <link rel="icon" href="assets/logo-vm.svg" type="image/svg+xml">
+
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!--
+    NÚMERO DE WHATSAPP: aparece en varios enlaces. Buscar 5492610000000 y
+    reemplazarlo por el número real (54 + 9 + característica + número, sin espacios).
+  -->
+
+  <a class="skip-link" href="#estudio">Saltar al contenido</a>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="site-header" id="top">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="#inicio" aria-label="VM Estudio, volver al inicio">
+        <img src="assets/logo-vm.svg" alt="" width="48" height="38">
+      </a>
+
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menú
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul class="site-nav__list">
+          <li><a href="#estudio">Estudio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#proceso">Cómo trabajamos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== INTRO =====================
+      Sin JavaScript o con "reducir movimiento" activado, esta sección se ve
+      directamente en su estado final: logo a un costado y texto al lado.
+      intro.js arma la coreografía del corte diagonal.
+    -->
+    <section class="intro" id="inicio" aria-label="Inicio">
+      <div class="intro__stage">
+
+        <div class="intro__slot">
+          <svg class="intro__logo" viewBox="0 0 567 450" role="img" aria-labelledby="logo-title">
+            <title id="logo-title">VM Estudio</title>
+            <g class="intro__logo-mark">
+              <polygon points="0,38 71,38 163,227 239,188 162,333"/>
+              <polygon points="252,0 439,354 361,354 241,133 163,164"/>
+              <polygon points="420,21 567,333 507,333 397,125 359,142"/>
+            </g>
+            <rect class="intro__logo-bar" x="187" y="428" width="193" height="22"/>
+          </svg>
+        </div>
+
+        <div class="intro__copy">
+          <h1 class="intro__title">Cada espacio tiene una historia por contar.</h1>
+          <p class="intro__lead">
+            Somos VM Estudio, un estudio de arquitectura, diseño y exploración creativa
+            en Mendoza. Te acompañamos desde la primera idea hasta la documentación de obra.
+          </p>
+          <div class="intro__actions">
+            <a class="btn btn--solid" href="https://wa.me/5492610000000" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/__vmestudio__/" target="_blank" rel="noopener">Ver Instagram</a>
+          </div>
+        </div>
+
+        <div class="intro__base" aria-hidden="true">
+          <span class="intro__place">Mendoza, Argentina</span>
+          <span class="intro__line"></span>
+        </div>
+
+        <p class="intro__hint" aria-hidden="true">Deslizá para entrar</p>
+      </div>
+    </section>
+
+    <!-- ===================== EL ESTUDIO ===================== -->
+    <section class="section studio" id="estudio" aria-labelledby="estudio-title">
+      <div class="container studio__grid">
+        <div>
+          <h2 class="section__title" id="estudio-title">El estudio</h2>
+          <p class="studio__statement">
+            Transformamos ideas en espacios, con una mirada profesional, sensible
+            y comprometida. Para nosotros, la arquitectura es una herramienta
+            para mejorar la forma de habitar.
+          </p>
+        </div>
+
+        <div class="studio__aside">
+          <p class="studio__initials">VM son nuestras iniciales: Valentina y Marcos.</p>
+          <ul class="people">
+            <li class="person">
+              <span class="person__name">Valentina Sarmiento</span>
+              <span class="person__role">Estudiante de Arquitectura</span>
+            </li>
+            <li class="person">
+              <span class="person__name">Marcos Albornoz</span>
+              <span class="person__role">Maestro Mayor de Obras</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="section services" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="servicios-title">Servicios</h2>
+          <p class="section__intro">
+            Te acompañamos en cada etapa, desde la primera consulta hasta los planos de obra.
+          </p>
+        </div>
+
+        <ul class="card-grid card-grid--4">
+          <li class="card service-card">
+            <svg class="service-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="22" cy="22" r="7"/>
+              <path d="M8 50 C 10 38, 34 38, 36 50"/>
+              <circle cx="44" cy="26" r="6"/>
+              <path d="M32 54 C 34 43, 54 43, 56 54"/>
+            </svg>
+            <h3 class="card__title">Asesoramiento</h3>
+            <p class="card__text">
+              Te orientamos, resolvemos dudas y buscamos soluciones adaptadas a lo que necesitás.
+            </p>
+          </li>
+          <li class="card service-card">
+            <svg class="service-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M16 48 L44 20 L50 26 L22 54 Z"/>
+              <path d="M16 48 L12 58 L22 54"/>
+              <path d="M40 24 L46 30"/>
+              <path d="M30 58 H56"/>
+            </svg>
+            <h3 class="card__title">Diseño arquitectónico e interiores</h3>
+            <p class="card__text">
+              Propuestas que equilibran estética, funcionalidad e identidad.
+            </p>
+          </li>
+          <li class="card service-card">
+            <svg class="service-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="10" width="48" height="44"/>
+              <path d="M8 32 H26 M36 32 H56 M36 10 V32"/>
+              <path d="M26 32 V24 A8 8 0 0 1 34 32"/>
+            </svg>
+            <h3 class="card__title">Documentación técnica</h3>
+            <p class="card__text">
+              Planos para obra nueva, relevamientos y construcciones existentes.
+            </p>
+          </li>
+          <li class="card service-card">
+            <svg class="service-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 8 L54 20 L32 32 L10 20 Z"/>
+              <path d="M10 20 V44 L32 56 V32 M54 20 V44 L32 56"/>
+            </svg>
+            <h3 class="card__title">Modelado 3D y renders</h3>
+            <p class="card__text">
+              Recorré cada espacio antes de construirlo: materiales, luz y detalles.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== PROYECTOS =====================
+      PROVISORIO: los 6 proyectos son de ejemplo, para armar la grilla.
+      Reemplazar nombre, categoría (data-category) y datos por los reales.
+      Cuando haya fotos, cambiar el <svg class="drawing"> de cada tarjeta por:
+      <img src="assets/proyectos/archivo.jpg" alt="Descripción de la foto" loading="lazy">
+    -->
+    <section class="section projects" id="proyectos" aria-labelledby="proyectos-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title" id="proyectos-title">Proyectos</h2>
+            <p class="section__intro">Las fotos de obra están en preparación.</p>
+          </div>
+
+          <div class="filters" role="group" aria-label="Filtrar proyectos">
+            <button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="filter" type="button" data-filter="vivienda" aria-pressed="false">Vivienda</button>
+            <button class="filter" type="button" data-filter="interiorismo" aria-pressed="false">Interiorismo</button>
+            <button class="filter" type="button" data-filter="documentacion" aria-pressed="false">Documentación</button>
+          </div>
+        </div>
+
+        <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+        <ul class="card-grid card-grid--3 project-grid">
+
+          <li class="card project-card" data-category="vivienda">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <rect x="40" y="40" width="320" height="200" class="drawing__wall"/>
+                <path d="M190 40 V150 M40 150 H120 M160 150 H360 M280 150 V240" class="drawing__wall"/>
+                <path d="M120 150 V118 A32 32 0 0 1 152 150" class="drawing__thin"/>
+                <path d="M80 40 H150 M80 35 H150 M235 40 H330 M235 35 H330" class="drawing__thin"/>
+                <rect x="220" y="65" width="110" height="60" class="drawing__thin"/>
+                <circle cx="110" cy="95" r="26" class="drawing__thin"/>
+                <path d="M40 262 H360 M40 257 V267 M360 257 V267" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Vivienda</span>
+              <h3 class="card__title">Vivienda unifamiliar</h3>
+              <p class="project-card__meta">Diseño y documentación, 2026</p>
+            </div>
+          </li>
+
+          <li class="card project-card" data-category="vivienda">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M20 250 H380" class="drawing__wall"/>
+                <path d="M80 250 V130 L200 62 L320 130 V250" class="drawing__wall"/>
+                <rect x="178" y="178" width="44" height="72" class="drawing__thin"/>
+                <rect x="104" y="150" width="46" height="40" class="drawing__thin"/>
+                <rect x="250" y="150" width="46" height="40" class="drawing__thin"/>
+                <path d="M104 170 H150 M250 170 H296" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Vivienda</span>
+              <h3 class="card__title">Reforma y ampliación</h3>
+              <p class="project-card__meta">Relevamiento y proyecto, 2026</p>
+            </div>
+          </li>
+
+          <li class="card project-card" data-category="interiorismo">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M200 40 L330 105 L200 170 L70 105 Z" class="drawing__wall"/>
+                <path d="M70 105 V205 L200 270 V170 M330 105 V205 L200 270" class="drawing__wall"/>
+                <path d="M230 185 L230 225 L268 206 L268 166" class="drawing__thin"/>
+                <path d="M100 150 L100 190 L150 215 L150 175 Z" class="drawing__thin"/>
+                <path d="M200 70 L270 105 L200 140 L130 105 Z" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Interiorismo</span>
+              <h3 class="card__title">Interior de departamento</h3>
+              <p class="project-card__meta">Diseño de interiores y renders, 2026</p>
+            </div>
+          </li>
+
+          <li class="card project-card" data-category="interiorismo">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <rect x="60" y="50" width="280" height="200" class="drawing__wall"/>
+                <path d="M60 90 H260 V50 M300 50 V250" class="drawing__thin"/>
+                <rect x="140" y="140" width="110" height="50" class="drawing__thin"/>
+                <circle cx="110" cy="70" r="10" class="drawing__thin"/>
+                <circle cx="160" cy="70" r="10" class="drawing__thin"/>
+                <rect x="210" y="58" width="36" height="24" class="drawing__thin"/>
+                <path d="M340 160 V210 M345 160 V210" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Interiorismo</span>
+              <h3 class="card__title">Cocina integrada</h3>
+              <p class="project-card__meta">Diseño de interiores, 2026</p>
+            </div>
+          </li>
+
+          <li class="card project-card" data-category="documentacion">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M30 240 H370" class="drawing__wall"/>
+                <path d="M70 240 V110 H330 V240 M70 110 L200 70 L330 110" class="drawing__wall"/>
+                <path d="M70 175 H330" class="drawing__thin"/>
+                <path d="M110 175 V240 M250 110 V175" class="drawing__thin"/>
+                <path d="M355 70 V240 M350 70 H360 M350 175 H360 M350 240 H360" class="drawing__thin"/>
+                <path d="M30 255 L45 240 M60 255 L75 240 M90 255 L105 240 M120 255 L135 240" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Documentación</span>
+              <h3 class="card__title">Relevamiento de vivienda existente</h3>
+              <p class="project-card__meta">Relevamiento y planos, 2026</p>
+            </div>
+          </li>
+
+          <li class="card project-card" data-category="vivienda">
+            <figure class="project-card__media">
+              <svg class="drawing" viewBox="0 0 400 300" aria-hidden="true">
+                <path d="M20 240 H380" class="drawing__wall"/>
+                <path d="M50 110 H350 M50 122 H350" class="drawing__wall"/>
+                <path d="M80 122 V240 M200 122 V240 M320 122 V240" class="drawing__thin"/>
+                <rect x="220" y="160" width="80" height="80" class="drawing__thin"/>
+                <path d="M100 210 H180 M110 210 V240 M170 210 V240" class="drawing__thin"/>
+              </svg>
+            </figure>
+            <div class="project-card__body">
+              <span class="project-card__tag">Vivienda</span>
+              <h3 class="card__title">Quincho y galería</h3>
+              <p class="project-card__meta">Diseño y renders, 2026</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO TRABAJAMOS =====================
+      Es una secuencia real (cada paso sigue al anterior), por eso va numerada.
+      Textos provisorios: revisar con el estudio.
+    -->
+    <section class="section process" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="proceso-title">Cómo trabajamos</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__rule" aria-hidden="true"></span>
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3 class="step__name">Conversamos</h3>
+            <p class="step__text">Nos contás tu idea, el terreno o el espacio, y qué necesitás.</p>
+          </li>
+          <li class="step">
+            <span class="step__rule" aria-hidden="true"></span>
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3 class="step__name">Proponemos</h3>
+            <p class="step__text">Diseñamos y modelamos en 3D para que lo veas antes de decidir.</p>
+          </li>
+          <li class="step">
+            <span class="step__rule" aria-hidden="true"></span>
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3 class="step__name">Documentamos</h3>
+            <p class="step__text">Desarrollamos los planos y la documentación que pide la obra.</p>
+          </li>
+          <li class="step">
+            <span class="step__rule" aria-hidden="true"></span>
+            <span class="step__num" aria-hidden="true">4</span>
+            <h3 class="step__name">Acompañamos</h3>
+            <p class="step__text">Seguimos el proyecto con vos y resolvemos dudas en el camino.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BANDA (marquee) =====================
+      El texto se desplaza solo (CSS, sólo transform) y su grosor va de fino a
+      grueso con el scroll (text.js). Botón para pausar: el movimiento continuo
+      tiene que poder detenerse. Con "reducir movimiento" queda quieta.
+    -->
+    <section class="marquee" aria-label="Lo que hacemos">
+      <div class="marquee__viewport">
+        <div class="marquee__track">
+          <ul class="marquee__group"><li>Arquitectura</li><li>Diseño de interiores</li><li>Documentación técnica</li><li>Modelado 3D</li><li>Mendoza</li></ul>
+          <ul class="marquee__group" aria-hidden="true"><li>Arquitectura</li><li>Diseño de interiores</li><li>Documentación técnica</li><li>Modelado 3D</li><li>Mendoza</li></ul>
+        </div>
+      </div>
+      <button class="marquee__toggle" type="button" aria-pressed="false">Pausar</button>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+      <div class="contact__inner">
+        <span class="contact__line" aria-hidden="true"></span>
+
+        <h2 class="contact__title" id="contacto-title">Las ideas comienzan con una conversación.</h2>
+        <p class="contact__lead">
+          Contanos qué tenés en mente. Te respondemos para coordinar una primera charla.
+        </p>
+
+        <div class="contact__actions">
+          <a class="btn btn--light" href="https://wa.me/5492610000000" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+          <a class="btn btn--outline-light" href="mailto:vmestudioarchitects@gmail.com">Mandanos un mail</a>
+          <a class="btn btn--outline-light" href="https://www.instagram.com/__vmestudio__/" target="_blank" rel="noopener">Seguinos en Instagram</a>
+        </div>
+
+        <dl class="contact__details">
+          <div>
+            <dt>Mail</dt>
+            <dd><a href="mailto:vmestudioarchitects@gmail.com">vmestudioarchitects@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href="https://www.instagram.com/__vmestudio__/" target="_blank" rel="noopener">@__vmestudio__</a></dd>
+          </div>
+          <div>
+            <dt>Estudio</dt>
+            <dd>Mendoza, Argentina</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <svg class="site-footer__logo" viewBox="0 0 567 450" role="img" aria-label="VM Estudio">
+        <g fill="currentColor">
+          <polygon points="0,38 71,38 163,227 239,188 162,333"/>
+          <polygon points="252,0 439,354 361,354 241,133 163,164"/>
+          <polygon points="420,21 567,333 507,333 397,125 359,142"/>
+        </g>
+        <rect x="187" y="428" width="193" height="22" fill="#9b412e"/>
+      </svg>
+      <p>VM Estudio de Arquitectura. Mendoza, Argentina.</p>
+      <p><a href="#inicio">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp siempre a mano (aparece después del intro, se oculta en Contacto) -->
+  <a class="wa-float" href="https://wa.me/5492610000000" target="_blank" rel="noopener">WhatsApp</a>
+
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/intro.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/text.js" defer></script>
+</body>
+</html>
